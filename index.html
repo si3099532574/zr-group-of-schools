@@ -1,0 +1,953 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light">
+<link rel="icon" href="data:,">
+<title>ZR Group of Schools — School Management System by ZR Tech</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}
+:root{--navy:#232a9e;--navy2:#1b2178;--green:#1e7a4c;--green2:#2e9e62;--amber:#e09a1f;--ink:#14172e;--muted:#7a7f96;--bg:#eceef3;--line:#e7e9f0;--red:#c2415a;--redbg:#fdeef1}
+html,body{margin:0;padding:0}
+body{font-family:"Plus Jakarta Sans",system-ui,-apple-system,sans-serif;background:linear-gradient(160deg,#dfe5f2,#eef0f6 55%,#e3efe7);color:var(--ink);height:100dvh;display:flex;flex-direction:column;overflow:hidden}
+button,input,select,textarea{font:inherit}button{cursor:pointer}
+h1,h2,h3,p{margin:0}
+.logo-box{width:42px;height:42px;flex:none;border-radius:12px;background:linear-gradient(135deg,var(--navy),var(--green2));display:grid;place-items:center;font-weight:800;font-size:16px;color:#fff}
+.stage{display:flex;justify-content:center;margin:0 auto;padding:0;flex:1;min-height:0;width:100%}
+.phone{width:min(430px,100%);flex:none;height:100%;background:var(--bg);overflow:hidden;display:flex;flex-direction:column;position:relative;box-shadow:0 0 44px rgba(27,33,120,.16)}
+.appbar{background:#fff;border-radius:0 0 26px 26px;padding:calc(14px + env(safe-area-inset-top,0px)) 16px 14px;display:flex;align-items:center;gap:12px;box-shadow:0 4px 18px rgba(20,23,46,.05);z-index:5;flex:none}
+.icon-btn{width:46px;height:46px;flex:none;border:0;border-radius:14px;background:#eef0f6;display:grid;place-items:center;color:var(--ink)}
+.icon-btn svg{width:22px;height:22px}
+.avatar{width:50px;height:50px;flex:none;border-radius:15px;background:linear-gradient(135deg,var(--navy),#4a54d6);color:#fff;display:grid;place-items:center;font-weight:800;font-size:17px;position:relative}
+.avatar::after{content:"";position:absolute;right:-3px;bottom:-3px;width:13px;height:13px;border-radius:50%;background:#2fbf71;border:2.5px solid #fff}
+.who{flex:1;min-width:0}
+.who b{display:block;font-size:17.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;letter-spacing:-.01em}
+.who small{color:var(--muted);font-weight:600;font-size:12px;letter-spacing:.04em;text-transform:uppercase;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;display:block;margin-top:2px}
+.session{font-size:12.5px;color:var(--muted);font-weight:700;flex:none}
+.bell{background:none;border:0;color:var(--navy);width:42px;height:46px;display:grid;place-items:center;position:relative;flex:none}
+.bell svg{width:25px;height:25px}
+.bell .ndot{position:absolute;top:7px;right:7px;width:9px;height:9px;border-radius:50%;background:var(--red);border:2px solid #fff}
+.scroll{flex:1;overflow-y:auto;overscroll-behavior:contain;padding:20px 16px 26px;scrollbar-width:none}
+.scroll::-webkit-scrollbar{display:none}
+.page-head{display:flex;align-items:baseline;gap:12px;margin:2px 2px 16px;flex-wrap:wrap}
+.page-head h2{font-size:29px;letter-spacing:-.02em}
+.page-head span{color:var(--muted);font-weight:600;font-size:14.5px}
+.card{background:#fff;border-radius:26px;padding:22px;margin-bottom:16px;box-shadow:0 3px 14px rgba(20,23,46,.04)}
+.eyebrow{font-size:12px;font-weight:800;letter-spacing:.16em;color:#9aa0b8;text-transform:uppercase}
+.card-top{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.pill{display:inline-flex;align-items:center;gap:5px;font-size:11px;font-weight:800;letter-spacing:.05em;padding:6px 11px;border-radius:999px;white-space:nowrap}
+.p-green{background:#e2f4e9;color:var(--green)}.p-red{background:var(--redbg);color:var(--red)}
+.p-amber{background:#fdf3dd;color:#92600a}.p-navy{background:#e6e8fa;color:var(--navy)}.p-grey{background:#eef0f6;color:#666d88}
+.big-amount{font-size:52px;font-weight:800;letter-spacing:-.03em;line-height:1.15;margin-top:6px}
+.big-amount small{font-size:21px;color:var(--muted);font-weight:700;letter-spacing:0}
+.sub-note{color:var(--muted);font-weight:600;font-size:14.5px;margin-top:2px}
+.progress{height:6px;border-radius:99px;background:#f3d9a4;overflow:hidden;margin:20px 0 16px}
+.progress i{display:block;height:100%;background:var(--green);border-radius:99px}
+.paid-due{display:flex;gap:52px}
+.paid-due .eyebrow{font-size:11px}
+.paid-due b{font-size:21px;display:block;margin-top:3px}
+.paid-due .due b{color:#a86e0d}
+.divider{height:1px;background:var(--line);margin:20px 0}
+.months{display:flex;align-items:flex-end;gap:16px;height:96px;margin-top:14px;padding:0 2px}
+.month{flex:1;display:flex;flex-direction:column;align-items:center;gap:8px;height:100%;justify-content:flex-end}
+.month i{width:100%;max-width:46px;border-radius:9px;display:block;background:var(--green)}
+.month i.amber{background:var(--amber)}
+.month span{font-size:12px;color:#b3b8cc;font-weight:700}
+.att-card{display:flex;align-items:center;gap:16px}
+.ring{width:128px;height:128px;flex:none;position:relative}
+.ring svg{transform:rotate(-90deg)}
+.ring .ring-txt{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.ring .ring-txt b{font-size:31px;letter-spacing:-.02em;line-height:1}
+.ring .ring-txt small{font-size:10px;font-weight:800;letter-spacing:.14em;color:var(--muted);margin-top:3px}
+.att-meta{flex:1;min-width:0}.att-meta .eyebrow{white-space:nowrap;font-size:10px;letter-spacing:.05em}.att-meta .pill{font-size:10px;padding:5px 8px}
+.att-row{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-top:12px;font-weight:700;font-size:15px}
+.att-row .lbl{display:flex;align-items:center;gap:9px;color:#555b76}
+.sq{width:13px;height:13px;border-radius:4px;background:var(--green2);flex:none}
+.exam-title{font-size:24px;font-weight:800;letter-spacing:-.01em;line-height:1.28;margin-top:10px;text-transform:uppercase}
+.exam-row{display:flex;gap:16px;padding:15px 0;border-bottom:1px solid var(--line);align-items:flex-start}
+.exam-row:last-child{border-bottom:0;padding-bottom:2px}
+.exam-date{width:64px;flex:none}
+.exam-date small{display:block;font-size:11px;font-weight:800;letter-spacing:.12em;color:#c2c7da}
+.exam-date b{font-size:16.5px}
+.exam-bar{width:4px;border-radius:99px;align-self:stretch;flex:none}
+.exam-subj b{font-size:17px;display:block;margin-bottom:6px}
+.time-pill{display:inline-block;font-size:12.5px;font-weight:800;padding:4px 10px;border-radius:8px;letter-spacing:.03em}
+.tabs{display:flex;gap:9px;flex-wrap:nowrap;overflow-x:auto;padding-bottom:6px;margin-bottom:8px;scrollbar-width:none}.tabs::-webkit-scrollbar{display:none}
+.tab{flex:none;border:1px solid var(--line);background:#fff;color:#8a90a9;font-weight:800;font-size:14px;padding:11px 18px;border-radius:13px;min-height:44px}
+.tab.on{background:var(--navy);border-color:var(--navy);color:#fff}
+.chips{display:flex;gap:9px;overflow-x:auto;padding-bottom:6px;margin-bottom:12px;scrollbar-width:none}
+.chips::-webkit-scrollbar{display:none}
+.chip{flex:none;border:1px solid var(--line);background:#fff;color:#8a90a9;font-weight:800;font-size:13.5px;padding:11px 18px;border-radius:13px;min-height:44px;letter-spacing:.02em}
+.chip.on{background:var(--navy);border-color:var(--navy);color:#fff}
+.hidden-note{color:#9aa0b8;font-size:13.5px;font-weight:600;margin:2px 2px 14px}
+.seg2{display:flex;background:#fff;border-radius:16px;padding:5px;margin-bottom:16px;box-shadow:0 3px 14px rgba(20,23,46,.04)}
+.seg2 button{flex:1;border:0;background:transparent;font-weight:800;font-size:15px;color:#9aa0b8;padding:13px 6px;border-radius:12px;min-height:48px}
+.seg2 button.on{background:#f4f5fa;color:var(--ink)}
+.hw-card{background:#fff;border-radius:20px;padding:19px 20px;margin-bottom:13px;border-left:4px solid #c9cdf0;box-shadow:0 3px 14px rgba(20,23,46,.04)}
+.hw-top{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:10px}
+.hw-top b{font-size:16.5px;letter-spacing:.01em}
+.hw-card p{font-size:15.5px;line-height:1.55;color:#262a45}
+.hw-meta{color:#9aa0b8;font-size:13px;font-weight:600;margin-top:12px;letter-spacing:.02em}
+.foot-note{color:#9aa0b8;font-size:13.5px;line-height:1.6;padding:6px 4px 2px}
+.row-item{display:flex;align-items:center;gap:14px;width:100%;text-align:left;background:#fff;border:0;border-radius:20px;padding:16px 18px;margin-bottom:11px;box-shadow:0 3px 14px rgba(20,23,46,.04)}
+.row-item .ric{width:46px;height:46px;flex:none;border-radius:14px;display:grid;place-items:center}
+.row-item .ric svg{width:22px;height:22px}
+.row-item .rt{flex:1;min-width:0}
+.row-item b{display:block;font-size:15.5px}
+.row-item small{color:var(--muted);font-size:13px;font-weight:600;display:block;margin-top:2px;line-height:1.45}
+.row-item .chev{color:#c2c7da;flex:none}.row-item .chev svg{width:19px;height:19px;display:block}
+.btn{border:0;border-radius:15px;padding:14px 22px;font-weight:800;font-size:15px;min-height:50px;background:var(--navy);color:#fff;width:100%}
+.btn:active{transform:scale(.985)}
+.btn.green{background:var(--green)}
+.btn.light{background:#eef0f6;color:var(--ink)}
+.btn-row{display:flex;gap:11px}.btn-row .btn{flex:1}
+.kv{display:flex;justify-content:space-between;gap:14px;padding:12px 0;border-bottom:1px solid var(--line);font-size:14.5px}
+.kv:last-child{border-bottom:0}
+.kv span{color:var(--muted);font-weight:600}.kv b{text-align:right}
+table{width:100%;border-collapse:collapse;font-size:14.5px}
+th{text-align:left;color:#9aa0b8;font-size:11px;letter-spacing:.1em;text-transform:uppercase;padding:9px 8px;border-bottom:1px solid var(--line)}
+td{padding:12px 8px;border-bottom:1px solid #f0f1f7;font-weight:600}
+tr:last-child td{border-bottom:0}
+.field{margin-bottom:14px}
+.field label{display:block;font-weight:800;font-size:13px;margin-bottom:7px;color:#555b76}
+.field input,.field select,.field textarea{width:100%;border:1px solid var(--line);background:#f8f9fc;border-radius:13px;padding:13px 14px;font-size:15px;min-height:48px;outline:none;color:var(--ink)}
+.field input:focus,.field select:focus,.field textarea:focus{border-color:var(--navy);background:#fff}
+.frow{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.cal{display:grid;grid-template-columns:repeat(7,1fr);gap:7px;margin-top:14px}
+.cal .dow{text-align:center;font-size:11px;font-weight:800;color:#b3b8cc;letter-spacing:.06em;padding:2px 0}
+.cal .day{aspect-ratio:1;border-radius:11px;display:grid;place-items:center;font-weight:800;font-size:13.5px;background:#f4f5fa;color:#8a90a9}
+.cal .day.p{background:#e2f4e9;color:var(--green)}
+.cal .day.a{background:var(--redbg);color:var(--red)}
+.cal .day.l{background:#fdf3dd;color:#92600a}
+.cal .day.off{background:transparent;color:#ccd1e2}
+.legend{display:flex;gap:16px;flex-wrap:wrap;margin-top:14px;font-size:13px;font-weight:700;color:#555b76}
+.legend span{display:flex;align-items:center;gap:7px}
+.tt-row{display:flex;gap:15px;padding:14px 0;border-bottom:1px solid var(--line);align-items:center}
+.tt-row:last-child{border-bottom:0}
+.tt-time{width:86px;flex:none;font-weight:800;font-size:13.5px;color:var(--navy)}
+.tt-time small{display:block;color:#b3b8cc;font-weight:700;margin-top:2px}
+.empty{background:#fff;border-radius:20px;padding:34px 22px;text-align:center;color:var(--muted);font-weight:600;line-height:1.6;margin-bottom:14px}
+.empty b{color:var(--ink);display:block;font-size:16px;margin-bottom:5px}
+.bottomnav{flex:none;background:#fff;border-radius:24px 24px 0 0;box-shadow:0 -8px 28px rgba(20,23,46,.08);display:flex;padding:10px 6px calc(10px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));z-index:6}
+.bottomnav button{flex:1;min-width:0;border:0;background:none;color:#6d7390;font-size:9.2px;font-weight:800;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;padding:9px 0 6px;min-height:62px;border-radius:14px;position:relative;letter-spacing:-.03em;white-space:nowrap}
+.bottomnav button:active{background:#e6e8fa;color:var(--navy)}
+.row-item:active{background:#f4f5fa}
+.tab:active,.chip:active{opacity:.75}
+.icon-btn:active,.bell:active{background:#e6e8fa}
+.bottomnav button svg{width:24px;height:24px}
+.bottomnav button.on{color:var(--navy)}
+.bottomnav button.on::before{content:"";position:absolute;top:-10px;left:50%;transform:translateX(-50%);width:26px;height:4px;border-radius:99px;background:var(--navy)}
+.scrim{position:absolute;inset:0;background:rgba(18,20,42,.45);z-index:20;opacity:0;pointer-events:none;visibility:hidden;transition:.25s}
+.scrim.open{opacity:1;pointer-events:auto;visibility:visible}
+.drawer{position:absolute;top:0;left:0;bottom:0;width:min(84%,348px);background:#fff;z-index:21;transform:translateX(-104%);visibility:hidden;transition:transform .28s cubic-bezier(.32,.72,.24,1),visibility 0s .28s;display:flex;flex-direction:column;border-radius:0 26px 26px 0;box-shadow:24px 0 60px rgba(18,20,42,.25)}
+.drawer.open{transform:none;visibility:visible;transition:transform .28s cubic-bezier(.32,.72,.24,1)}
+.drawer-head{display:flex;align-items:center;justify-content:space-between;padding:20px 20px 8px}
+.drawer-head .eyebrow{color:#8a90a9}
+.drawer-list{flex:1;overflow-y:auto;padding:8px 14px;scrollbar-width:none}
+.drawer-list::-webkit-scrollbar{display:none}
+.menu-item{display:flex;align-items:center;gap:15px;width:100%;text-align:left;border:0;background:none;padding:11px 8px;border-radius:16px;min-height:62px}
+.menu-item:active,.menu-item.on{background:#f4f5fa}
+.menu-item .mic{width:47px;height:47px;flex:none;border-radius:14px;display:grid;place-items:center}
+.menu-item .mic svg{width:22px;height:22px}
+.menu-item b{display:block;font-size:16px}
+.menu-item small{color:#9aa0b8;font-size:13px;font-weight:600;display:block;margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:215px}
+.drawer-div{height:1px;background:var(--line);margin:10px 8px}
+.drawer-foot{padding:14px 20px calc(18px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));border-top:1px solid var(--line);display:flex;align-items:center;justify-content:space-between}
+.signout{border:0;background:none;display:flex;align-items:center;gap:11px;font-weight:800;font-size:15px;color:#8a90a9;padding:10px 4px;min-height:46px}
+.signout svg{width:21px;height:21px}
+.drawer-foot small{color:#b3b8cc;font-weight:700;font-size:12.5px}
+.overlay{position:absolute;inset:0;background:rgba(18,20,42,.5);z-index:30;display:none;align-items:flex-end;justify-content:center}
+.overlay.open{display:flex}
+.sheet{background:#fff;width:100%;max-height:86%;overflow-y:auto;border-radius:28px 28px 0 0;padding:14px 22px calc(24px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+.sheet .grab{width:44px;height:5px;border-radius:99px;background:#dfe2ee;margin:2px auto 18px}
+.sheet h3{font-size:20px;margin-bottom:6px}
+.sheet .sheet-sub{color:var(--muted);font-weight:600;font-size:14px;line-height:1.55;margin-bottom:16px}
+.notif{display:flex;gap:13px;padding:14px 0;border-bottom:1px solid var(--line)}
+.notif:last-of-type{border-bottom:0}
+.notif .ric{width:44px;height:44px;flex:none;border-radius:13px;display:grid;place-items:center}
+.notif .ric svg{width:21px;height:21px}
+.notif b{display:block;font-size:14.5px}.notif p{color:var(--muted);font-size:13.5px;line-height:1.5;margin-top:2px}
+.notif small{color:#b3b8cc;font-weight:700;font-size:12px}
+.theme-opts{display:grid;grid-template-columns:repeat(3,1fr);gap:11px;margin-bottom:16px}
+.theme-opts button{border:2px solid var(--line);background:#fff;border-radius:16px;padding:16px 6px;font-weight:800;font-size:13.5px;display:flex;flex-direction:column;align-items:center;gap:9px;min-height:86px}
+.theme-opts button.on{border-color:var(--navy)}
+.swatch{width:34px;height:34px;border-radius:50%}
+#toast{position:absolute;left:50%;bottom:104px;transform:translate(-50%,16px);background:#123d27;color:#dcf5e7;font-weight:800;font-size:14px;padding:14px 20px;border-radius:15px;z-index:50;opacity:0;pointer-events:none;transition:.28s;box-shadow:0 16px 40px rgba(0,0,0,.3);width:max-content;max-width:88%;text-align:center}
+#toast.show{opacity:1;transform:translate(-50%,0)}
+.signout-screen{position:absolute;inset:0;background:#fff;z-index:40;display:none;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:34px}
+.signout-screen.open{display:flex}
+.signout-screen .logo-box{width:74px;height:74px;border-radius:22px;font-size:27px;margin-bottom:22px}
+.signout-screen h2{font-size:26px;margin-bottom:9px}
+.signout-screen p{color:var(--muted);line-height:1.65;font-weight:600;margin-bottom:28px;max-width:300px}
+
+
+/* ===== Wide screens: same app spread over full laptop width ===== */
+@media(min-width:761px){
+.phone{width:min(1280px,100%)}
+.appbar{padding-left:28px;padding-right:28px}
+.scroll{padding:28px 32px 34px}
+#view{display:grid;grid-template-columns:1fr 1fr;gap:18px;align-items:start;max-width:1180px;margin:0 auto}
+#view>*{margin-bottom:0;min-width:0}
+#view>.page-head,#view>.chips,#view>.tabs,#view>.seg2,#view>.hidden-note,#view>.foot-note,#view>h3,#view>.btn-row,#view>.empty{grid-column:1/-1}
+#view>.page-head{margin-bottom:2px}
+.page-head h2{font-size:34px}
+.card:has(.exam-title),.card:has(.cal){grid-column:1/-1}
+.card:has(.exam-title){display:grid;grid-template-columns:1fr 1fr;column-gap:44px}
+.card:has(.exam-title)>.card-top,.card:has(.exam-title)>.exam-title,.card:has(.exam-title)>.sub-note{grid-column:1/-1}
+.cal{max-width:560px}
+.att-card{max-width:660px}
+.cal .day{font-size:15px}
+.bottomnav{justify-content:center;gap:6px;padding-left:20px;padding-right:20px}
+.bottomnav button{flex:0 1 150px;font-size:13px;min-height:66px;letter-spacing:0}
+.bottomnav button svg{width:26px;height:26px}
+.drawer{width:min(400px,88%)}
+.sheet{width:min(580px,100%);border-radius:28px 28px 0 0}
+.menu-item small{max-width:290px}
+}
+@media(max-width:560px){
+  .phone{width:100%;box-shadow:none}
+  .bottomnav button{font-size:8.6px}
+  .session{font-size:11.5px}.who b{font-size:15.5px}.who small{font-size:10.5px}.appbar{gap:9px}.avatar{width:46px;height:46px}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<div class="stage">
+  <div class="phone" id="phone">
+    <header class="appbar">
+      <button class="icon-btn" aria-label="Open menu" data-act="openDrawer" data-arg="true"><span data-icon="menu"></span></button>
+      <div class="avatar" id="hdrAvatar">AA</div>
+      <div class="who">
+        <b id="hdrName">Aliyan Ahmed</b>
+        <small id="hdrClass">Class 3 · Rose · Adm 1042</small>
+      </div>
+      <span class="session">2026–27</span>
+      <button class="bell" aria-label="Notifications" data-act="openNotifs"><span data-icon="bell"></span><span class="ndot" id="notifDot"></span></button>
+    </header>
+
+    <main class="scroll" id="scroll"><section id="view"></section></main>
+
+    <nav class="bottomnav" id="bottomNav" aria-label="Main"></nav>
+
+    <div class="scrim" id="scrim" inert data-act="openDrawer" data-arg="false"></div>
+    <aside class="drawer" id="drawer" inert aria-label="Menu">
+      <div class="drawer-head">
+        <span class="eyebrow">Menu</span>
+        <button class="icon-btn" aria-label="Close menu" data-act="openDrawer" data-arg="false"><span data-icon="x"></span></button>
+      </div>
+      <div class="drawer-list" id="drawerList"></div>
+      <div class="drawer-foot">
+        <button class="signout" data-act="signOut"><span data-icon="logout"></span>Sign out</button>
+        <small>Version 1.0</small>
+      </div>
+    </aside>
+
+    <div class="overlay" id="overlay" data-act="overlay">
+      <div class="sheet" id="sheet"></div>
+    </div>
+
+    <div class="signout-screen" id="signoutScreen">
+      <div class="logo-box">ZR</div>
+      <h2>ZR Group of Schools</h2>
+      <p>You have signed out. Sign in again to see fees, attendance, homework and results.</p>
+      <button class="btn" style="max-width:280px" data-act="signIn">Sign in</button>
+      <p style="margin:20px 0 0;font-size:13px">School Management System by ZR Tech</p>
+    </div>
+
+    <div id="toast" role="status"></div>
+  </div>
+</div>
+<script>
+/* ================= icons ================= */
+function svg(p){return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+p+'</svg>'}
+var ICONS={
+ menu:svg('<path d="M4 7h16M4 12h16M4 17h10"/>'),
+ x:svg('<path d="M6 6l12 12M18 6L6 18"/>'),
+ bell:svg('<path d="M6 9a6 6 0 1 1 12 0c0 5 2 6 2 6H4s2-1 2-6"/><path d="M10 20a2 2 0 0 0 4 0"/>'),
+ dashboard:svg('<rect x="4" y="4" width="7" height="7" rx="1.6"/><rect x="13" y="4" width="7" height="7" rx="1.6"/><rect x="4" y="13" width="7" height="7" rx="1.6"/><rect x="13" y="13" width="7" height="7" rx="1.6"/>'),
+ fees:svg('<path d="M6 3h12v18l-2-1.6L14 21l-2-1.6L10 21l-2-1.6L6 21z"/><path d="M9 8h6M9 12h6"/>'),
+ attendance:svg('<rect x="4" y="5" width="16" height="16" rx="2.5"/><path d="M4 10h16M8 3v4M16 3v4"/><path d="m9 15.5 2 2 4-4"/>'),
+ timetable:svg('<circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/>'),
+ results:svg('<circle cx="12" cy="9" r="5.5"/><path d="m8.8 13.5-1.6 7 4.8-2.6 4.8 2.6-1.6-7"/><path d="m9.6 9 1.7 1.7 3.2-3.4"/>'),
+ subjects:svg('<path d="M5 5h14M5 10h14M5 15h9M5 20h9"/>'),
+ security:svg('<path d="M12 3l7 2.5V11c0 4.6-3 8.2-7 10-4-1.8-7-5.4-7-10V5.5z"/><path d="m9 11.5 2.2 2.2L15.5 9.5"/>'),
+ leave:svg('<rect x="4" y="5" width="16" height="16" rx="2.5"/><path d="M4 10h16M8 3v4M16 3v4"/><path d="m9.5 14 5 5M14.5 14l-5 5"/>'),
+ children:svg('<circle cx="9" cy="8.5" r="3.2"/><path d="M3.5 19.5c.6-3 2.8-4.5 5.5-4.5s4.9 1.5 5.5 4.5"/><circle cx="17" cy="9.5" r="2.6"/><path d="M16.5 15c2.2.2 3.7 1.6 4.1 4"/>'),
+ profile:svg('<rect x="4" y="4" width="16" height="17" rx="2.5"/><circle cx="12" cy="10" r="2.8"/><path d="M7 18c.8-2.4 2.7-3.6 5-3.6s4.2 1.2 5 3.6"/>'),
+ homework:svg('<path d="M5 4.5A1.5 1.5 0 0 1 6.5 3H19v15H6.7A1.7 1.7 0 0 0 5 19.7z"/><path d="M5 18.5A1.5 1.5 0 0 1 6.5 17H19v4H6.5A1.5 1.5 0 0 1 5 19.5z"/>'),
+ assignments:svg('<rect x="6" y="4" width="12" height="17" rx="2"/><path d="M9.5 4.5h5V7h-5z"/><path d="m9.3 13.5 1.8 1.8 3.6-3.8M9.3 18.5h5.4"/>'),
+ online:svg('<rect x="3" y="6" width="13" height="12" rx="2.5"/><path d="m16 10.5 5-3v9l-5-3"/>'),
+ video:svg('<rect x="3" y="5" width="18" height="14" rx="3"/><path d="m10.5 9.5 5 2.5-5 2.5z"/>'),
+ conduct:svg('<path d="M8 4h8v5a4 4 0 0 1-8 0z"/><path d="M8 5H5a3 3 0 0 0 3.2 4M16 5h3a3 3 0 0 1-3.2 4"/><path d="M12 13v3M8.5 20h7M10 16h4l.6 4H9.4z"/>'),
+ syllabus:svg('<rect x="4" y="4" width="16" height="16" rx="2.5"/><path d="M4 9.5h16M9.5 9.5V20M4 14.8h16"/>'),
+ vacations:svg('<path d="M5 19c6 0 13-5.5 14-14-8.5 1-14 8-14 14z"/><path d="M5 19c1.5-5 5-9.5 10-12"/>'),
+ discounts:svg('<path d="M4 4h7l9 9-7 7-9-9z"/><circle cx="8.5" cy="8.5" r="1.6"/>'),
+ movement:svg('<path d="M4 19 9 12l4 3 6-8"/><path d="M14.5 7H19v4.5"/>'),
+ theme:svg('<circle cx="12" cy="12" r="8.5"/><circle cx="8.5" cy="10" r="1.3" fill="currentColor" stroke="none"/><circle cx="12" cy="7.5" r="1.3" fill="currentColor" stroke="none"/><circle cx="15.5" cy="10" r="1.3" fill="currentColor" stroke="none"/><path d="M12 20.5c4.7 0 8.5-3.8 8.5-8.5"/>'),
+ logout:svg('<path d="M14 4h4a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2h-4"/><path d="m10 8-4 4 4 4M6 12h11"/>'),
+ chev:svg('<path d="m9 5 7 7-7 7"/>'),
+ clock:svg('<circle cx="12" cy="12" r="8.5"/><path d="M12 8v4.5l3 1.8"/>'),
+ check:svg('<path d="m4.5 12.5 5 5 10-11"/>'),
+ phone:svg('<path d="M5 4h4l1.5 4.5L8 10.5a12 12 0 0 0 5.5 5.5l2-2.5L20 15v4a2 2 0 0 1-2.2 2A17.5 17.5 0 0 1 3 6.2 2 2 0 0 1 5 4z"/>'),
+ download:svg('<path d="M12 4v11M7 11l5 5 5-5M5 20h14"/>'),
+ book:svg('<path d="M5 4.5A1.5 1.5 0 0 1 6.5 3H19v15H6.7A1.7 1.7 0 0 0 5 19.7z"/><path d="M5 18.5A1.5 1.5 0 0 1 6.5 17H19v4H6.5A1.5 1.5 0 0 1 5 19.5z"/>')
+};
+function icon(n){return ICONS[n]||''}
+document.querySelectorAll('[data-icon]').forEach(function(el){el.innerHTML=icon(el.getAttribute('data-icon'))});
+
+/* ================= data (fictional sample) ================= */
+var CHILDREN=[
+ {name:'Aliyan Ahmed',cls:'Class 3 · Rose',adm:'Adm 1042',initials:'AA',dob:'14 Mar 2018',father:'Imran Ahmed',mother:'Shazia Imran',phone:'0300 1234567',address:'House 12, Street 4, Model Town',blood:'B+',outstanding:7500,paid:32500,att:95,present:19,marked:20,absent:1,leaveDays:0},
+ {name:'Fatima Ahmed',cls:'Class 5 · Lily',adm:'Adm 0876',initials:'FA',dob:'02 Sep 2015',father:'Imran Ahmed',mother:'Shazia Imran',phone:'0300 1234567',address:'House 12, Street 4, Model Town',blood:'B+',outstanding:0,paid:41000,att:98,present:39,marked:40,absent:1,leaveDays:0}
+];
+var state={child:0,view:'dashboard',hwTab:'today',hwSubject:'All',hwDue:'due',attMonth:'Dec',ttDay:'Mon',term:'First Term',theme:'Default',notifsRead:false,gatePasses:[],leaves:[
+ {from:'24 Nov 2026',to:'25 Nov 2026',reason:'Family function',status:'Approved'},
+ {from:'03 Oct 2026',to:'03 Oct 2026',reason:'Fever',status:'Approved'}
+]};
+function child(){return CHILDREN[state.child]}
+function fmt(n){return n.toLocaleString('en-PK')}
+
+var EXAMS=[
+ {dow:'THU',date:'10 Dec',subj:'English Reading',color:'#9c4356',bg:'#f9e8ec',tc:'#9c4356'},
+ {dow:'FRI',date:'11 Dec',subj:'English Writing',color:'#9c4356',bg:'#f9e8ec',tc:'#9c4356'},
+ {dow:'MON',date:'14 Dec',subj:'Urdu Writing',color:'#96690f',bg:'#f7ecd9',tc:'#96690f'},
+ {dow:'TUE',date:'15 Dec',subj:'Urdu Reading',color:'#96690f',bg:'#f7ecd9',tc:'#96690f'},
+ {dow:'WED',date:'16 Dec',subj:'GK',color:'#9c4356',bg:'#f9e8ec',tc:'#9c4356'},
+ {dow:'THU',date:'17 Dec',subj:'MATH',color:'#2c5f8a',bg:'#e3edf6',tc:'#2c5f8a'},
+ {dow:'FRI',date:'18 Dec',subj:'AL-QURAN',color:'#1e7a4c',bg:'#e2f4e9',tc:'#1e7a4c'}
+];
+var HOMEWORK=[
+ {subj:'ENGLISH',text:'Cw: Reading page 24 done in class. Hw: Write five sentences about your school in the notebook.',teacher:'Miss Sara Khan',date:'08 Dec',age:0},
+ {subj:'GK',text:'Q: Which is the national flower of Pakistan? Ans: Jasmine. Cw: Worksheet done in class. Hw: Learn the Q/A for tomorrow.',teacher:'Miss Sara Khan',date:'08 Dec',age:0},
+ {subj:'AL-QURAN',text:'All duas revised in class. Hw: Revise Dua-e-Qunoot at home with parents.',teacher:'Qari Sahab',date:'08 Dec',age:0},
+ {subj:'MATH',text:'Cw: Addition with carry, page 41. Hw: Complete questions 1 to 8 on page 42.',teacher:'Miss Hira Aslam',date:'07 Dec',age:1},
+ {subj:'URDU',text:'Cw: Sabaq "Mera School" parha gaya. Hw: Mushkil alfaaz ke maani yaad karen.',teacher:'Miss Nadia Tariq',date:'07 Dec',age:1},
+ {subj:'ENGLISH',text:'Hw: Learn the poem "Twinkle Twinkle" for oral test on Friday.',teacher:'Miss Sara Khan',date:'02 Dec',age:6},
+ {subj:'MATH',text:'Hw: Tables of 6 and 7, written two times in the maths notebook.',teacher:'Miss Hira Aslam',date:'25 Nov',age:13},
+ {subj:'GK',text:'Hw: Paste pictures of five fruits in the scrapbook.',teacher:'Miss Sara Khan',date:'18 Nov',age:20},
+ {subj:'URDU',text:'Hw: Haroof-e-Tahajji ki mashq, safha 15 mukammal karen.',teacher:'Miss Nadia Tariq',date:'28 Oct',age:41},
+ {subj:'AL-QURAN',text:'Hw: Surah Al-Feel yaad karen, kal sunaya jaye ga.',teacher:'Qari Sahab',date:'12 Oct',age:57}
+];
+var SUBJECTS=[
+ {name:'English',teacher:'Miss Sara Khan',color:'#9c4356',bg:'#f9e8ec',topics:'Reading, writing, grammar and phonics',progress:72},
+ {name:'Urdu',teacher:'Miss Nadia Tariq',color:'#96690f',bg:'#f7ecd9',topics:'Reading, writing, imla and nazm',progress:68},
+ {name:'Math',teacher:'Miss Hira Aslam',color:'#2c5f8a',bg:'#e3edf6',topics:'Addition, subtraction, tables and shapes',progress:80},
+ {name:'GK',teacher:'Miss Sara Khan',color:'#6d4fa1',bg:'#efe9f8',topics:'Our country, seasons, plants and animals',progress:75},
+ {name:'Al-Quran',teacher:'Qari Sahab',color:'#1e7a4c',bg:'#e2f4e9',topics:'Qaida, duas and short surahs',progress:85},
+ {name:'Computer',teacher:'Sir Bilal Raza',color:'#0f766e',bg:'#e0f2f1',topics:'Parts of computer and drawing tools',progress:60}
+];
+var TIMETABLE={
+ Mon:[['08:00','08:40','English','Miss Sara Khan'],['08:40','09:20','Math','Miss Hira Aslam'],['09:20','09:50','Al-Quran','Qari Sahab'],['09:50','10:20','Break','—'],['10:20','11:00','Urdu','Miss Nadia Tariq'],['11:00','11:40','GK','Miss Sara Khan'],['11:40','12:30','Art & Activity','Miss Areeba']],
+ Tue:[['08:00','08:40','Urdu','Miss Nadia Tariq'],['08:40','09:20','English','Miss Sara Khan'],['09:20','09:50','Math','Miss Hira Aslam'],['09:50','10:20','Break','—'],['10:20','11:00','Computer','Sir Bilal Raza'],['11:00','11:40','Al-Quran','Qari Sahab'],['11:40','12:30','Games','Sir Danish']],
+ Wed:[['08:00','08:40','Math','Miss Hira Aslam'],['08:40','09:20','English','Miss Sara Khan'],['09:20','09:50','Urdu','Miss Nadia Tariq'],['09:50','10:20','Break','—'],['10:20','11:00','GK','Miss Sara Khan'],['11:00','11:40','Al-Quran','Qari Sahab'],['11:40','12:30','Library','Miss Areeba']],
+ Thu:[['08:00','08:40','English','Miss Sara Khan'],['08:40','09:20','Urdu','Miss Nadia Tariq'],['09:20','09:50','Math','Miss Hira Aslam'],['09:50','10:20','Break','—'],['10:20','11:00','Al-Quran','Qari Sahab'],['11:00','11:40','Computer','Sir Bilal Raza'],['11:40','12:30','Art & Activity','Miss Areeba']],
+ Fri:[['08:00','08:40','Al-Quran','Qari Sahab'],['08:40','09:20','English','Miss Sara Khan'],['09:20','09:50','Math','Miss Hira Aslam'],['09:50','10:20','Break','—'],['10:20','11:00','Urdu','Miss Nadia Tariq'],['11:00','11:40','GK','Miss Sara Khan'],['11:40','12:00','Assembly & Dua','—']]
+};
+var RESULTS={
+ 'First Term':{rows:[['English',86,100,'A'],['Urdu',82,100,'A'],['Math',91,100,'A+'],['GK',88,100,'A'],['Al-Quran',95,100,'A+'],['Computer',79,100,'B+']],pos:'3rd of 28',remarks:'Very good progress. Keep up the neat handwriting.'},
+ 'Mid Term':{rows:[['English',80,100,'A'],['Urdu',76,100,'B+'],['Math',84,100,'A'],['GK',81,100,'A'],['Al-Quran',90,100,'A+'],['Computer',74,100,'B']],pos:'5th of 28',remarks:'Improving steadily, especially in Math.'},
+ 'Final Term':null
+};
+var ATT_MONTHS={
+ Sep:{pct:92,present:22,marked:24,absent:2,leave:0},
+ Oct:{pct:96,present:25,marked:26,absent:1,leave:0},
+ Nov:{pct:90,present:18,marked:20,absent:1,leave:1},
+ Dec:{pct:95,present:19,marked:20,absent:1,leave:0}
+};
+
+/* ================= navigation ================= */
+var BOTTOM=[['dashboard','Dashboard'],['fees','Fees'],['attendance','Attendance'],['timetable','Timetable'],['results','Results'],['subjects','Subjects'],['security','Security'],['leave','Leave']];
+var MENU=[
+ ['children','My Children','Everyone on your account','children','#eef0f6','#555b76'],
+ ['profile','Profile','The child\u2019s details as the school holds them','profile','#e6e8fa','#232a9e'],
+ ['homework','Homework','What has been set, and when it is due','homework','#e2f4e9','#1e7a4c'],
+ ['assignments','Assignments','Work set for the whole class','assignments','#e2f4e9','#1e7a4c'],
+ ['online','Online Class','Live classes, with the join link','online','#e6e8fa','#232a9e'],
+ ['videos','Video Tutorials','Recorded lessons the school has shared','video','#e6e8fa','#232a9e'],
+ ['conduct','Conduct','Remarks recorded by the school','conduct','#e2f4e9','#1e7a4c'],
+ ['syllabus','Syllabus','What the class is covering','syllabus','#e2f4e9','#1e7a4c'],
+ ['vacations','Vacations','Holidays and closure notices','vacations','#fdf3dd','#92600a'],
+ ['discounts','Discounts','Concessions applied to the fee','discounts','#fdf3dd','#92600a'],
+ ['movement','Movement History','Admission, enrolment and promotions','movement','#e6e8fa','#232a9e']
+];
+function renderNav(){
+ document.getElementById('bottomNav').innerHTML=BOTTOM.map(function(b){
+  return '<button class="'+(state.view===b[0]?'on':'')+'" data-act="go" data-arg="'+b[0]+'">'+icon(b[0])+'<span>'+b[1]+'</span></button>';
+ }).join('');
+ var html=MENU.map(function(m){
+  return '<button class="menu-item'+(state.view===m[0]?' on':'')+'" data-act="go" data-arg="'+m[0]+'"><span class="mic" style="background:'+m[4]+';color:'+m[5]+'">'+icon(m[3])+'</span><span><b>'+m[1]+'</b><small>'+m[2]+'</small></span></button>';
+ }).join('');
+ html+='<div class="drawer-div"></div>';
+ html+='<button class="menu-item'+(state.view==='theme'?' on':'')+'" data-act="go" data-arg="theme"><span class="mic" style="background:#e6e8fa;color:#232a9e">'+icon('theme')+'</span><span><b>App theme</b><small>'+state.theme+' · how the app looks</small></span></button>';
+ document.getElementById('drawerList').innerHTML=html;
+}
+function renderHeader(){
+ var c=child();
+ document.getElementById('hdrName').textContent=c.name;
+ document.getElementById('hdrClass').textContent=c.cls+' · '+c.adm;
+ document.getElementById('hdrAvatar').textContent=c.initials;
+ document.getElementById('notifDot').style.display=state.notifsRead?'none':'block';
+}
+function go(view){
+ state.view=view;openDrawer(false);closeSheet();
+ renderNav();renderHeader();
+ var fn=VIEWS[view]||VIEWS.dashboard;
+ document.getElementById('view').innerHTML=fn();
+ document.getElementById('scroll').scrollTop=0;
+}
+function openDrawer(open){
+ var d=document.getElementById('drawer'),sc=document.getElementById('scrim');
+ d.classList.toggle('open',open);sc.classList.toggle('open',open);
+ if(open){d.removeAttribute('inert');sc.removeAttribute('inert')}else{d.setAttribute('inert','');sc.setAttribute('inert','')}
+ if(open)renderNav();
+}
+var toastTimer=null;
+function toast(msg){
+ var t=document.getElementById('toast');t.textContent=msg;t.classList.add('show');
+ clearTimeout(toastTimer);toastTimer=setTimeout(function(){t.classList.remove('show')},3200);
+}
+function openSheet(html){
+ document.getElementById('sheet').innerHTML='<div class="grab"></div>'+html;
+ document.getElementById('overlay').classList.add('open');
+}
+function closeSheet(){document.getElementById('overlay').classList.remove('open')}
+function signOut(){openDrawer(false);document.getElementById('signoutScreen').classList.add('open')}
+function signIn(){document.getElementById('signoutScreen').classList.remove('open');go('dashboard');toast('Welcome back to ZR Group of Schools')}
+function head(title,sub){return '<div class="page-head"><h2>'+title+'</h2>'+(sub?'<span>'+sub+'</span>':'')+'</div>'}
+function ring(pct,size){
+ var r=(size/2)-9,circ=2*Math.PI*r,off=circ*(1-pct/100);
+ return '<div class="ring" style="width:'+size+'px;height:'+size+'px"><svg width="'+size+'" height="'+size+'"><circle cx="'+size/2+'" cy="'+size/2+'" r="'+r+'" fill="none" stroke="#e7e9f0" stroke-width="13"/><circle cx="'+size/2+'" cy="'+size/2+'" r="'+r+'" fill="none" stroke="#2e9e62" stroke-width="13" stroke-linecap="round" stroke-dasharray="'+circ+'" stroke-dashoffset="'+off+'"/></svg><div class="ring-txt"><b>'+pct+'%</b><small>PRESENT</small></div></div>';
+}
+function examCard(){
+ var rows=EXAMS.map(function(e){
+  return '<div class="exam-row"><div class="exam-date"><small>'+e.dow+'</small><b>'+e.date+'</b></div><div class="exam-bar" style="background:'+e.color+'"></div><div class="exam-subj"><b>'+e.subj+'</b><span class="time-pill" style="background:'+e.bg+';color:'+e.tc+'">08:30 – 11:00</span></div></div>';
+ }).join('');
+ return '<div class="card"><div class="card-top"><span class="eyebrow">Exam Date Sheet</span><span class="pill p-green">UPCOMING</span></div>'
+  +'<div class="exam-title">First Term Exams Fall Session 2026–27</div>'
+  +'<p class="sub-note" style="margin:8px 0 6px">10–18 Dec · 7 papers</p>'+rows+'</div>';
+}
+function feeCard(compact){
+ var c=child(),total=c.paid+c.outstanding,pct=total?Math.round(c.paid/total*100):100;
+ var months=[['S',100,''],['O',46,''],['N',46,''],['D',c.outstanding?46:46,c.outstanding?'amber':'']];
+ var bars=months.map(function(m){return '<div class="month"><i class="'+m[2]+'" style="height:'+m[1]+'%"></i><span>'+m[0]+'</span></div>'}).join('');
+ return '<div class="card"><span class="eyebrow">Outstanding</span>'
+  +'<div class="big-amount"><small>Rs</small> '+fmt(c.outstanding)+'</div>'
+  +'<p class="sub-note">'+(c.outstanding?'1 unpaid voucher · December fee':'All vouchers paid · Thank you')+'</p>'
+  +'<div class="progress"><i style="width:'+pct+'%"></i></div>'
+  +'<div class="paid-due"><div><span class="eyebrow">Paid</span><b>'+fmt(c.paid)+'</b></div><div class="due"><span class="eyebrow">Due</span><b>'+fmt(c.outstanding)+'</b></div></div>'
+  +'<div class="divider"></div>'
+  +'<div class="card-top"><span class="eyebrow">Months</span><span style="color:#c2c7da;font-weight:700;font-size:13px;letter-spacing:.14em">2026 – 27</span></div>'
+  +'<div class="months">'+bars+'</div>'
+  +(compact?'':'<div style="height:18px"></div>'+(c.outstanding?'<div class="btn-row"><button class="btn green" data-act="payFees">Pay Rs '+fmt(c.outstanding)+'</button><button class="btn light" data-act="downloadVoucher">Voucher</button></div>':'<button class="btn light" data-act="downloadVoucher">Download last voucher</button>'))
+  +'</div>';
+}
+</script>
+<script>
+/* ================= screens ================= */
+var VIEWS={};
+VIEWS.dashboard=function(){
+ var c=child();
+ return head('Dashboard','Tue, 8 Dec 2026')
+ +feeCard(true)
+ +'<div class="card"><div class="att-card">'+ring(c.att,112)
+ +'<div class="att-meta"><div class="card-top"><span class="eyebrow">Attendance · Dec</span><span class="pill p-green">ON TRACK</span></div>'
+ +'<div class="att-row"><span class="lbl"><span class="sq"></span>Present</span><b>'+c.present+' days</b></div>'
+ +'<p class="sub-note" style="margin-top:8px">'+c.marked+' days marked</p>'
+ +'<button class="btn light" style="margin-top:14px;min-height:44px;padding:11px" data-act="go" data-arg="attendance">View attendance</button>'
+ +'</div></div></div>'
+ +examCard()
+ +'<button class="row-item" data-act="go" data-arg="homework"><span class="ric" style="background:#e2f4e9;color:var(--green)">'+icon('homework')+'</span><span class="rt"><b>Today\u2019s homework</b><small>3 subjects set for today · English, GK, Al-Quran</small></span><span class="chev">'+icon('chev')+'</span></button>'
+ +'<p class="foot-note">ZR Group of Schools — School Management System by ZR Tech · Demo with sample data.</p>';
+};
+
+VIEWS.fees=function(){
+ var c=child();
+ var vouchers=[
+  ['December 2026',7500,c.outstanding?'Unpaid':'Paid','10 Dec 2026'],
+  ['November 2026',7500,'Paid','08 Nov 2026'],
+  ['October 2026',7500,'Paid','07 Oct 2026'],
+  ['September 2026',10000,'Paid','09 Sep 2026'],
+  ['Admission + Annual',7500,'Paid','28 Aug 2026']
+ ];
+ var rows=vouchers.map(function(v,i){
+  var pill=v[2]==='Paid'?'<span class="pill p-green">PAID</span>':'<span class="pill p-amber">UNPAID</span>';
+  return '<button class="row-item" data-act="voucherDetail" data-arg="'+i+'"><span class="ric" style="background:#e2f4e9;color:var(--green)">'+icon('fees')+'</span><span class="rt"><b>'+v[0]+'</b><small>Rs '+fmt(v[1])+' · '+(v[2]==='Paid'?'Paid on ':'Due ')+v[3]+'</small></span>'+pill+'</button>';
+ }).join('');
+ return head('Fees','Session 2026–27')+feeCard(false)
+ +'<div class="card"><div class="card-top"><span class="eyebrow">Fee breakup · Monthly</span></div>'
+ +'<div style="height:8px"></div>'
+ +'<div class="kv"><span>Tuition fee</span><b>Rs 6,000</b></div>'
+ +'<div class="kv"><span>Computer lab</span><b>Rs 500</b></div>'
+ +'<div class="kv"><span>Sports &amp; activity</span><b>Rs 500</b></div>'
+ +'<div class="kv"><span>Discount (sibling)</span><b style="color:var(--green)">− Rs 0</b></div>'
+ +'<div class="kv"><span>Monthly total</span><b>Rs 7,500</b></div></div>'
+ +'<h3 style="font-size:17px;margin:4px 2px 12px">Vouchers</h3>'+rows
+ +'<p class="foot-note">Tap any voucher to see its detail. Late fee of Rs 200 applies after the due date.</p>';
+};
+function voucherDetail(i){
+ var c=child();
+ var v=[['December 2026',7500,c.outstanding?'Unpaid':'Paid','10 Dec 2026'],['November 2026',7500,'Paid','08 Nov 2026'],['October 2026',7500,'Paid','07 Oct 2026'],['September 2026',10000,'Paid','09 Sep 2026'],['Admission + Annual',7500,'Paid','28 Aug 2026']][i];
+ openSheet('<h3>'+v[0]+' voucher</h3><p class="sheet-sub">'+c.name+' · '+c.cls+' · '+c.adm+'</p>'
+ +'<div class="kv"><span>Tuition fee</span><b>Rs 6,000</b></div>'
+ +'<div class="kv"><span>Computer lab</span><b>Rs 500</b></div>'
+ +'<div class="kv"><span>Sports &amp; activity</span><b>Rs 500</b></div>'
+ +'<div class="kv"><span>Other charges</span><b>Rs '+fmt(v[1]-7000)+'</b></div>'
+ +'<div class="kv"><span>Total</span><b>Rs '+fmt(v[1])+'</b></div>'
+ +'<div class="kv"><span>Status</span><b>'+v[2]+'</b></div>'
+ +'<div class="kv"><span>'+(v[2]==='Paid'?'Paid on':'Due date')+'</span><b>'+v[3]+'</b></div>'
+ +'<div style="height:18px"></div><div class="btn-row">'
+ +(v[2]==='Unpaid'?'<button class="btn green" data-act="payFees">Pay now</button>':'')
+ +'<button class="btn light" data-act="downloadVoucher">Download</button></div>');
+}
+function payFees(){
+ var c=child();
+ if(!c.outstanding){toast('No outstanding fee for '+c.name);return}
+ openSheet('<h3>Pay December fee</h3><p class="sheet-sub">Rs '+fmt(c.outstanding)+' for '+c.name+' ('+c.cls+'). This is a demo — no real payment is taken.</p>'
+ +'<div class="field"><label>Payment method</label><select id="payMethod"><option>Debit / Credit card</option><option>Bank transfer</option><option>EasyPaisa / JazzCash</option><option>Cash at school office</option></select></div>'
+ +'<div class="btn-row"><button class="btn light" data-act="closeSheet">Cancel</button><button class="btn green" data-act="confirmPay">Pay Rs '+fmt(c.outstanding)+'</button></div>');
+}
+function confirmPay(){
+ var c=child();c.paid+=c.outstanding;c.outstanding=0;
+ closeSheet();go(state.view);
+ toast('Fee paid successfully. Receipt sent to your phone.');
+}
+function downloadVoucher(){
+ var c=child();
+ var text='ZR GROUP OF SCHOOLS\nSchool Management System by ZR Tech\n--------------------------------\nFee Voucher — December 2026\nStudent: '+c.name+'\nClass: '+c.cls+'  '+c.adm+'\nTuition: Rs 6,000\nComputer lab: Rs 500\nSports & activity: Rs 500\nOther: Rs 500\nTotal: Rs 7,500\nStatus: '+(c.outstanding?'UNPAID — due 10 Dec 2026':'PAID')+'\n(Demo voucher with sample data)';
+ var a=document.createElement('a');
+ a.href=URL.createObjectURL(new Blob([text],{type:'text/plain'}));
+ a.download='ZR-Fee-Voucher-December-2026.txt';a.click();
+ setTimeout(function(){URL.revokeObjectURL(a.href)},2000);
+ toast('Voucher downloaded');
+}
+
+VIEWS.attendance=function(){
+ var m=ATT_MONTHS[state.attMonth];
+ var chips=Object.keys(ATT_MONTHS).map(function(k){
+  return '<button class="chip'+(state.attMonth===k?' on':'')+'" data-act="setAttMonth" data-arg="'+k+'">'+k+' 2026</button>';
+ }).join('');
+ /* calendar: Dec 2026 starts Tuesday; sample marks */
+ var marks={1:'p',2:'p',3:'p',4:'p',5:'off',6:'off',7:'p',8:'p',9:'p',10:'p',11:'p',12:'off',13:'off',14:'p',15:'p',16:'p',17:'p',18:'p',19:'off',20:'off',21:'p',22:'p',23:'a',24:'p',25:'l',26:'off',27:'off',28:'p',29:'p',30:'p',31:'p'};
+ var cal='<div class="cal">'+['Mon','Tue','Wed','Thu','Fri','Sat','Sun'].map(function(d){return '<span class="dow">'+d+'</span>'}).join('');
+ cal+='<span></span>';
+ for(var d=1;d<=31;d++){cal+='<span class="day '+(marks[d]||'')+'">'+d+'</span>'}
+ cal+='</div>';
+ return head('Attendance',state.attMonth+' 2026')
+ +'<div class="chips">'+chips+'</div>'
+ +'<div class="card"><div class="att-card">'+ring(m.pct,112)
+ +'<div class="att-meta"><div class="card-top"><span class="eyebrow">Attendance · '+state.attMonth+'</span><span class="pill '+(m.pct>=90?'p-green':'p-amber')+'">'+(m.pct>=90?'ON TRACK':'NEEDS CARE')+'</span></div>'
+ +'<div class="att-row"><span class="lbl"><span class="sq"></span>Present</span><b>'+m.present+' days</b></div>'
+ +'<div class="att-row"><span class="lbl"><span class="sq" style="background:var(--red)"></span>Absent</span><b>'+m.absent+' days</b></div>'
+ +'<div class="att-row"><span class="lbl"><span class="sq" style="background:var(--amber)"></span>Leave</span><b>'+m.leave+' days</b></div>'
+ +'</div></div>'
+ +(state.attMonth==='Dec'?cal:'<p class="sub-note" style="margin-top:16px">'+m.marked+' school days marked in '+state.attMonth+' 2026.</p>')
+ +'<div class="legend"><span><span class="sq"></span>Present</span><span><span class="sq" style="background:var(--red)"></span>Absent</span><span><span class="sq" style="background:var(--amber)"></span>Leave</span><span><span class="sq" style="background:#e7e9f0"></span>Holiday</span></div>'
+ +'</div>'
+ +'<button class="row-item" data-act="go" data-arg="leave"><span class="ric" style="background:#fdf3dd;color:#92600a">'+icon('leave')+'</span><span class="rt"><b>Apply for leave</b><small>Inform the school before 7:30 am</small></span><span class="chev">'+icon('chev')+'</span></button>';
+};
+function setAttMonth(m){state.attMonth=m;go('attendance')}
+
+VIEWS.timetable=function(){
+ var days=Object.keys(TIMETABLE);
+ var chips=days.map(function(d){return '<button class="chip'+(state.ttDay===d?' on':'')+'" data-act="setTtDay" data-arg="'+d+'">'+d+'</button>'}).join('');
+ var rows=TIMETABLE[state.ttDay].map(function(r){
+  var isBreak=r[2]==='Break';
+  return '<div class="tt-row"><div class="tt-time">'+r[0]+'<small>to '+r[1]+'</small></div>'
+   +'<div class="exam-bar" style="background:'+(isBreak?'#d8dcea':'var(--navy)')+';height:38px"></div>'
+   +'<div style="flex:1"><b style="font-size:16px'+(isBreak?';color:var(--muted)':'')+'">'+r[2]+'</b>'
+   +(isBreak?'':'<div class="sub-note" style="font-size:13px">'+r[3]+'</div>')+'</div></div>';
+ }).join('');
+ return head('Timetable',child().cls)
+ +'<div class="chips">'+chips+'</div>'
+ +'<div class="card"><div class="card-top"><span class="eyebrow">'+state.ttDay+' · School day</span><span class="pill p-navy">08:00 – 12:30</span></div>'
+ +'<div style="height:6px"></div>'+rows+'</div>'
+ +'<div class="card"><span class="eyebrow">School timings</span><div style="height:8px"></div>'
+ +'<div class="kv"><span>Monday – Thursday</span><b>08:00 am – 12:30 pm</b></div>'
+ +'<div class="kv"><span>Friday</span><b>08:00 am – 12:00 pm</b></div>'
+ +'<div class="kv"><span>Gate closes</span><b>08:10 am</b></div></div>';
+};
+function setTtDay(d){state.ttDay=d;go('timetable')}
+
+VIEWS.results=function(){
+ var terms=Object.keys(RESULTS);
+ var chips=terms.map(function(t){return '<button class="chip'+(state.term===t?' on':'')+'" data-act="setTerm" data-arg="'+t+'">'+t+'</button>'}).join('');
+ var r=RESULTS[state.term];
+ if(!r){
+  return head('Results','Session 2026–27')+'<div class="chips">'+chips+'</div>'
+  +'<div class="empty"><b>Final Term result not announced yet</b>Exams end on 18 Dec. The result will appear here as soon as the school publishes it.</div>'
+  +examCard();
+ }
+ var total=r.rows.reduce(function(s,x){return s+x[1]},0),max=r.rows.reduce(function(s,x){return s+x[2]},0);
+ var pct=Math.round(total/max*100);
+ var rows=r.rows.map(function(x){
+  return '<tr><td>'+x[0]+'</td><td>'+x[1]+' / '+x[2]+'</td><td><span class="pill '+(x[3].indexOf('A')===0?'p-green':'p-amber')+'">'+x[3]+'</span></td></tr>';
+ }).join('');
+ return head('Results',state.term+' · 2026–27')
+ +'<div class="chips">'+chips+'</div>'
+ +'<div class="card"><div class="att-card">'+ring(pct,118)
+ +'<div class="att-meta"><span class="eyebrow">Overall</span>'
+ +'<div style="font-size:26px;font-weight:800;margin-top:5px">'+total+' / '+max+'</div>'
+ +'<p class="sub-note">Position: '+r.pos+'</p>'
+ +'<span class="pill p-green" style="margin-top:10px">GRADE '+(pct>=85?'A':pct>=75?'B+':'B')+'</span>'
+ +'</div></div></div>'
+ +'<div class="card"><span class="eyebrow">Subject marks</span><div style="height:8px"></div>'
+ +'<table><tr><th>Subject</th><th>Marks</th><th>Grade</th></tr>'+rows+'</table>'
+ +'<div class="divider"></div><span class="eyebrow">Class teacher remarks</span>'
+ +'<p style="line-height:1.65;margin-top:9px;font-weight:600">'+r.remarks+'</p>'
+ +'<div style="height:16px"></div><button class="btn light" data-act="downloadResult">Download result card</button></div>'
+ +examCard();
+};
+function setTerm(t){state.term=t;go('results')}
+function downloadResult(){
+ var c=child(),r=RESULTS[state.term];
+ var text='ZR GROUP OF SCHOOLS\nResult Card — '+state.term+' 2026-27\nStudent: '+c.name+' ('+c.cls+')\n--------------------------------\n'
+  +r.rows.map(function(x){return x[0]+': '+x[1]+'/'+x[2]+'  Grade '+x[3]}).join('\n')
+  +'\nPosition: '+r.pos+'\nRemarks: '+r.remarks+'\n(Demo result card with sample data)';
+ var a=document.createElement('a');
+ a.href=URL.createObjectURL(new Blob([text],{type:'text/plain'}));
+ a.download='ZR-Result-Card.txt';a.click();
+ setTimeout(function(){URL.revokeObjectURL(a.href)},2000);
+ toast('Result card downloaded');
+}
+
+VIEWS.subjects=function(){
+ var rows=SUBJECTS.map(function(s,i){
+  return '<button class="row-item" data-act="subjectDetail" data-arg="'+i+'"><span class="ric" style="background:'+s.bg+';color:'+s.color+'">'+icon('book')+'</span>'
+  +'<span class="rt"><b>'+s.name+'</b><small>'+s.teacher+' · '+s.topics+'</small>'
+  +'<span class="progress" style="margin:10px 0 2px;display:block"><i style="width:'+s.progress+'%;background:'+s.color+'"></i></span>'
+  +'<small>'+s.progress+'% of term syllabus covered</small></span><span class="chev">'+icon('chev')+'</span></button>';
+ }).join('');
+ return head('Subjects',child().cls)+rows
+ +'<p class="foot-note">Tap a subject to see its syllabus and recent homework.</p>';
+};
+function subjectDetail(i){
+ var s=SUBJECTS[i];
+ var hw=HOMEWORK.filter(function(h){return h.subj===s.name.toUpperCase()}).slice(0,2);
+ openSheet('<h3>'+s.name+'</h3><p class="sheet-sub">'+s.teacher+' · '+child().cls+'</p>'
+ +'<div class="kv"><span>Topics this term</span><b>'+s.topics+'</b></div>'
+ +'<div class="kv"><span>Syllabus covered</span><b>'+s.progress+'%</b></div>'
+ +(hw.length?'<div style="height:14px"></div><span class="eyebrow">Recent homework</span>'+hw.map(function(h){return '<p style="line-height:1.6;margin-top:10px;font-weight:600">'+h.text+'</p><p class="hw-meta">Set '+h.date+' · '+h.teacher+'</p>'}).join(''):'')
+ +'<div style="height:18px"></div><button class="btn" data-act="hwForSubject" data-arg="'+s.name.toUpperCase()+'">See all '+s.name+' homework</button>');
+}
+function hwForSubject(subj){state.hwSubject=subj;state.hwTab='all';state.hwDue='due';go('homework')}
+</script>
+<script>
+VIEWS.security=function(){
+ var c=child();
+ var pickups=[['Imran Ahmed','Father · CNIC ending 4412'],['Shazia Imran','Mother · CNIC ending 9027'],['Muhammad Aslam','Grandfather · CNIC ending 1180']];
+ var rows=pickups.map(function(p){
+  return '<div class="row-item" style="cursor:default"><span class="ric" style="background:#e2f4e9;color:var(--green)">'+icon('check')+'</span><span class="rt"><b>'+p[0]+'</b><small>'+p[1]+'</small></span><span class="pill p-green">AUTHORISED</span></div>';
+ }).join('');
+ var passes=state.gatePasses.map(function(g){
+  return '<div class="row-item" style="cursor:default"><span class="ric" style="background:#fdf3dd;color:#92600a">'+icon('security')+'</span><span class="rt"><b>Gate pass · '+g.code+'</b><small>'+g.when+' · '+g.reason+'</small></span><span class="pill p-amber">PENDING</span></div>';
+ }).join('');
+ return head('Security','Pick-up &amp; gate')
+ +'<div class="card"><div class="card-top"><span class="eyebrow">Student ID</span><span class="pill p-green">VERIFIED</span></div>'
+ +'<div style="display:flex;gap:15px;align-items:center;margin-top:16px"><div class="avatar" style="width:58px;height:58px;font-size:20px">'+c.initials+'</div>'
+ +'<div><b style="font-size:18px;display:block">'+c.name+'</b><span class="sub-note">'+c.cls+' · '+c.adm+'</span></div></div>'
+ +'<div class="divider"></div>'
+ +'<div class="kv"><span>Emergency contact</span><b>'+c.father+'</b></div>'
+ +'<div class="kv"><span>Phone</span><b>'+c.phone+'</b></div>'
+ +'<div class="kv"><span>Blood group</span><b>'+c.blood+'</b></div></div>'
+ +'<h3 style="font-size:17px;margin:4px 2px 12px">Authorised pick-up persons</h3>'+rows
+ +(passes?'<h3 style="font-size:17px;margin:14px 2px 12px">Your gate passes</h3>'+passes:'')
+ +'<div class="btn-row" style="margin-top:6px"><button class="btn" data-act="requestGatePass">Request gate pass</button>'
+ +'<button class="btn light" data-act="toast" data-arg="Calling school office… (demo)">Call office</button></div>'
+ +'<p class="foot-note" style="margin-top:14px">Your child is only handed over to an authorised person with a matching CNIC. To add a person, please visit the school office.</p>';
+};
+function requestGatePass(){
+ openSheet('<h3>Request gate pass</h3><p class="sheet-sub">For early pick-up of '+child().name+'. The office approves passes during school hours.</p>'
+ +'<div class="field"><label>Pick-up time</label><input type="time" id="gpTime" value="11:30"></div>'
+ +'<div class="field"><label>Reason</label><select id="gpReason"><option>Doctor appointment</option><option>Family work</option><option>Not feeling well</option><option>Other</option></select></div>'
+ +'<div class="btn-row"><button class="btn light" data-act="closeSheet">Cancel</button><button class="btn" data-act="confirmGatePass">Send request</button></div>');
+}
+function confirmGatePass(){
+ var t=document.getElementById('gpTime').value||'11:30';
+ var r=document.getElementById('gpReason').value;
+ state.gatePasses.unshift({code:'GP-'+Math.floor(1000+Math.random()*9000),when:'Today '+t,reason:r});
+ closeSheet();go('security');
+ toast('Gate pass requested. Office will confirm shortly.');
+}
+
+VIEWS.leave=function(){
+ var rows=state.leaves.map(function(l){
+  return '<div class="row-item" style="cursor:default"><span class="ric" style="background:#e2f4e9;color:var(--green)">'+icon('leave')+'</span><span class="rt"><b>'+l.from+(l.to!==l.from?' – '+l.to:'')+'</b><small>'+l.reason+'</small></span><span class="pill '+(l.status==='Approved'?'p-green':'p-amber')+'">'+l.status.toUpperCase()+'</span></div>';
+ }).join('');
+ return head('Leave','Apply &amp; history')
+ +'<div class="card"><span class="eyebrow">Apply for leave</span><div style="height:14px"></div>'
+ +'<div class="frow"><div class="field"><label>From</label><input type="date" id="lvFrom" value="2026-12-21"></div>'
+ +'<div class="field"><label>To</label><input type="date" id="lvTo" value="2026-12-21"></div></div>'
+ +'<div class="field"><label>Reason</label><select id="lvReason"><option>Sick / fever</option><option>Family function</option><option>Out of city</option><option>Other</option></select></div>'
+ +'<div class="field"><label>Note for class teacher (optional)</label><textarea id="lvNote" rows="2" placeholder="Anything the teacher should know…"></textarea></div>'
+ +'<button class="btn" data-act="applyLeave">Submit leave application</button></div>'
+ +'<h3 style="font-size:17px;margin:4px 2px 12px">Leave history</h3>'+rows
+ +'<p class="foot-note">Please apply before 7:30 am on the day of leave. Medical leave over two days needs a doctor\u2019s note.</p>';
+};
+function fmtDate(v){
+ if(!v)return '';
+ var p=v.split('-'),months=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+ return parseInt(p[2],10)+' '+months[parseInt(p[1],10)-1]+' '+p[0];
+}
+function applyLeave(){
+ var f=document.getElementById('lvFrom').value,t=document.getElementById('lvTo').value;
+ if(!f||!t){toast('Please choose leave dates');return}
+ if(t<f){toast('End date cannot be before start date');return}
+ state.leaves.unshift({from:fmtDate(f),to:fmtDate(t),reason:document.getElementById('lvReason').value,status:'Pending'});
+ go('leave');
+ toast('Leave application sent to the class teacher.');
+}
+
+/* ================= homework ================= */
+VIEWS.homework=function(){
+ var tabs=[['today','Today'],['month','This month'],['3m','Last 3 months'],['all','All']];
+ var tabHtml=tabs.map(function(t){return '<button class="tab'+(state.hwTab===t[0]?' on':'')+'" data-act="setHwTab" data-arg="'+t[0]+'">'+t[1]+'</button>'}).join('');
+ var subjects=['All','ENGLISH','GK','AL-QURAN','URDU','MATH'];
+ var chipHtml=subjects.map(function(s){return '<button class="chip'+(state.hwSubject===s?' on':'')+'" data-act="setHwSubject" data-arg="'+s+'">'+s+'</button>'}).join('');
+ function inTab(h){
+  if(state.hwTab==='today')return h.age===0;
+  if(state.hwTab==='month')return h.age<=30;
+  if(state.hwTab==='3m')return h.age<=90;
+  return true;
+ }
+ var inRange=HOMEWORK.filter(inTab);
+ var hidden=HOMEWORK.length-inRange.length;
+ var due=inRange.filter(function(h){return h.age===0});
+ var earlier=inRange.filter(function(h){return h.age>0});
+ var list=(state.hwDue==='due'?due:earlier).filter(function(h){return state.hwSubject==='All'||h.subj===state.hwSubject});
+ var cards=list.length?list.map(function(h){
+  return '<div class="hw-card"><div class="hw-top"><b>'+h.subj+'</b>'
+   +(h.age===0?'<span class="pill p-red">'+icon('clock').replace('<svg','<svg width="13" height="13"')+' Due today</span>':'<span class="pill p-grey">Set '+h.date+'</span>')
+   +'</div><p>'+h.text+'</p><p class="hw-meta">Set '+h.date+' &nbsp;·&nbsp; '+h.teacher+'</p></div>';
+ }).join(''):'<div class="empty"><b>No homework here</b>Nothing matches this filter. Try another subject or date range.</div>';
+ return head('Homework')
+ +'<div class="tabs">'+tabHtml+'</div>'
+ +(hidden>0&&state.hwTab!=='all'?'<p class="hidden-note">'+hidden+' older entries are hidden by this filter</p>':'')
+ +'<div class="chips">'+chipHtml+'</div>'
+ +'<div class="seg2"><button class="'+(state.hwDue==='due'?'on':'')+'" data-act="setHwDue" data-arg="due">Still due · '+due.length+'</button>'
+ +'<button class="'+(state.hwDue==='earlier'?'on':'')+'" data-act="setHwDue" data-arg="earlier">Earlier · '+earlier.length+'</button></div>'
+ +cards
+ +'<p class="foot-note">The school does not record hand-ins, so earlier work is shown as history rather than as anything missed.</p>';
+};
+function setHwTab(t){state.hwTab=t;go('homework')}
+function setHwSubject(s){state.hwSubject=s;go('homework')}
+function setHwDue(d){state.hwDue=d;go('homework')}
+
+/* ================= drawer screens ================= */
+VIEWS.children=function(){
+ var rows=CHILDREN.map(function(c,i){
+  return '<button class="row-item" data-act="switchChild" data-arg="'+i+'"><span class="avatar" style="width:52px;height:52px">'+c.initials+'</span>'
+  +'<span class="rt"><b>'+c.name+'</b><small>'+c.cls+' · '+c.adm+'</small><small>'+(c.outstanding?'Rs '+fmt(c.outstanding)+' fee due':'Fees clear')+' · '+c.att+'% attendance</small></span>'
+  +(i===state.child?'<span class="pill p-green">SELECTED</span>':'<span class="chev">'+icon('chev')+'</span>')+'</button>';
+ }).join('');
+ return head('My Children','Everyone on your account')+rows
+ +'<p class="foot-note">Tap a child to switch. Fees, attendance, homework and results will show for the selected child.</p>';
+};
+function switchChild(i){
+ state.child=i;go('dashboard');
+ toast('Now viewing '+CHILDREN[i].name);
+}
+VIEWS.profile=function(){
+ var c=child();
+ return head('Profile','As held by the school')
+ +'<div class="card"><div style="display:flex;gap:16px;align-items:center"><div class="avatar" style="width:66px;height:66px;font-size:23px;border-radius:19px">'+c.initials+'</div>'
+ +'<div><b style="font-size:20px;display:block">'+c.name+'</b><span class="sub-note">'+c.cls+' · '+c.adm+'</span></div></div>'
+ +'<div class="divider"></div>'
+ +'<div class="kv"><span>Date of birth</span><b>'+c.dob+'</b></div>'
+ +'<div class="kv"><span>Father</span><b>'+c.father+'</b></div>'
+ +'<div class="kv"><span>Mother</span><b>'+c.mother+'</b></div>'
+ +'<div class="kv"><span>Phone</span><b>'+c.phone+'</b></div>'
+ +'<div class="kv"><span>Address</span><b>'+c.address+'</b></div>'
+ +'<div class="kv"><span>Blood group</span><b>'+c.blood+'</b></div>'
+ +'<div class="kv"><span>Session</span><b>2026–27</b></div></div>'
+ +'<button class="btn light" data-act="toast" data-arg="Please visit the school office to update details.">Request a correction</button>';
+};
+VIEWS.assignments=function(){
+ var items=[
+  ['English','Write 10 lines on "My Best Friend"','Due Fri 12 Dec','Miss Sara Khan','#f9e8ec','#9c4356'],
+  ['Math','Make a chart of tables 2 to 10','Due Mon 15 Dec','Miss Hira Aslam','#e3edf6','#2c5f8a'],
+  ['GK','Paste pictures of 5 national symbols','Due Wed 17 Dec','Miss Sara Khan','#efe9f8','#6d4fa1'],
+  ['Urdu','Khush-khati: safha 20 se 22','Submitted','Miss Nadia Tariq','#f7ecd9','#96690f']
+ ];
+ var rows=items.map(function(a,i){
+  return '<button class="row-item" data-act="assignmentDetail" data-arg="'+i+'"><span class="ric" style="background:'+a[4]+';color:'+a[5]+'">'+icon('assignments')+'</span><span class="rt"><b>'+a[0]+' assignment</b><small>'+a[1]+'</small><small>'+a[3]+'</small></span><span class="pill '+(a[2]==='Submitted'?'p-green':'p-amber')+'">'+a[2].toUpperCase()+'</span></button>';
+ }).join('');
+ return head('Assignments','Work set for the whole class')+rows;
+};
+function assignmentDetail(i){
+ var a=[['English','Write 10 lines on "My Best Friend" in neat handwriting. Draw or paste a picture on the same page.','Fri 12 Dec','Miss Sara Khan'],['Math','Make a colourful chart of tables 2 to 10 on chart paper.','Mon 15 Dec','Miss Hira Aslam'],['GK','Paste pictures of 5 national symbols of Pakistan and write their names.','Wed 17 Dec','Miss Sara Khan'],['Urdu','Khush-khati: safha 20 se 22 mukammal karen.','Submitted','Miss Nadia Tariq']][i];
+ openSheet('<h3>'+a[0]+' assignment</h3><p class="sheet-sub">'+a[1]+'</p>'
+ +'<div class="kv"><span>Teacher</span><b>'+a[3]+'</b></div>'
+ +'<div class="kv"><span>Due</span><b>'+a[2]+'</b></div>'
+ +'<div style="height:16px"></div><button class="btn light" data-act="closeSheet">Close</button>');
+}
+VIEWS.online=function(){
+ var classes=[
+  ['English live class','Today · 4:00 – 4:40 pm','Miss Sara Khan',true],
+  ['Math revision class','Tomorrow · 4:00 – 4:40 pm','Miss Hira Aslam',false],
+  ['Quran class','Fri · 3:30 – 4:00 pm','Qari Sahab',false]
+ ];
+ var rows=classes.map(function(cl){
+  return '<div class="card" style="padding:19px 20px"><div class="card-top"><b style="font-size:16.5px">'+cl[0]+'</b>'+(cl[3]?'<span class="pill p-red">LIVE SOON</span>':'<span class="pill p-grey">SCHEDULED</span>')+'</div>'
+  +'<p class="sub-note" style="margin:7px 0 14px">'+cl[1]+' · '+cl[2]+'</p>'
+  +'<button class="btn '+(cl[3]?'':'light')+'" style="min-height:46px" data-act="joinClass" data-arg="'+cl[0]+'">'+(cl[3]?'Join class':'Set reminder')+'</button></div>';
+ }).join('');
+ return head('Online Class','Live classes with join link')+rows
+ +'<p class="foot-note">Join links open 10 minutes before the class starts.</p>';
+};
+function joinClass(name){toast(name+': join link will open at class time (demo).')}
+VIEWS.videos=function(){
+ var vids=[
+  ['English phonics — sounds a to z','12 min · Miss Sara Khan','#f9e8ec','#9c4356'],
+  ['Math — addition with carry','9 min · Miss Hira Aslam','#e3edf6','#2c5f8a'],
+  ['Urdu — haroof ki pehchan','14 min · Miss Nadia Tariq','#f7ecd9','#96690f'],
+  ['Al-Quran — Surah Al-Feel','7 min · Qari Sahab','#e2f4e9','#1e7a4c']
+ ];
+ var rows=vids.map(function(v,i){
+  return '<button class="row-item" data-act="playVideo" data-arg="'+i+'"><span class="ric" style="background:'+v[2]+';color:'+v[3]+'">'+icon('video')+'</span><span class="rt"><b>'+v[0]+'</b><small>'+v[1]+'</small></span><span class="chev">'+icon('chev')+'</span></button>';
+ }).join('');
+ return head('Video Tutorials','Recorded lessons from the school')+rows;
+};
+function playVideo(i){
+ var titles=['English phonics — sounds a to z','Math — addition with carry','Urdu — haroof ki pehchan','Al-Quran — Surah Al-Feel'];
+ openSheet('<h3>'+titles[i]+'</h3><p class="sheet-sub">Recorded lesson shared by the school for revision at home.</p>'
+ +'<div style="background:#14172e;border-radius:18px;height:190px;display:grid;place-items:center;color:#fff;margin-bottom:16px"><span style="text-align:center">'+icon('video').replace('<svg','<svg width="54" height="54"')+'<div style="font-weight:800;margin-top:8px">Tap play in the live app</div><div style="color:#9aa0b8;font-size:13px;font-weight:600">Demo video</div></span></div>'
+ +'<button class="btn light" data-act="closeSheet">Close</button>');
+}
+VIEWS.conduct=function(){
+ var items=[
+  ['Excellent','Helped a classmate with reading work.','02 Dec 2026','Miss Sara Khan','p-green'],
+  ['Very good','Neat uniform and punctual all week.','24 Nov 2026','Miss Nadia Tariq','p-green'],
+  ['Good','Participated well in class discussion.','10 Nov 2026','Miss Hira Aslam','p-navy']
+ ];
+ var rows=items.map(function(c){
+  return '<div class="row-item" style="cursor:default"><span class="ric" style="background:#e2f4e9;color:var(--green)">'+icon('conduct')+'</span><span class="rt"><b>'+c[1]+'</b><small>'+c[2]+' · '+c[3]+'</small></span><span class="pill '+c[4]+'">'+c[0].toUpperCase()+'</span></div>';
+ }).join('');
+ return head('Conduct','Remarks recorded by the school')+rows
+ +'<p class="foot-note">Conduct remarks are added by class teachers during the term.</p>';
+};
+VIEWS.syllabus=function(){
+ var rows=SUBJECTS.map(function(s,i){
+  return '<button class="row-item" data-act="subjectDetail" data-arg="'+i+'"><span class="ric" style="background:'+s.bg+';color:'+s.color+'">'+icon('syllabus')+'</span><span class="rt"><b>'+s.name+' syllabus</b><small>'+s.topics+'</small><small>'+s.progress+'% covered this term</small></span><span class="chev">'+icon('chev')+'</span></button>';
+ }).join('');
+ return head('Syllabus','What the class is covering')+rows;
+};
+VIEWS.vacations=function(){
+ var items=[
+  ['Winter vacations','25 Dec 2026 – 04 Jan 2027','School reopens Mon 05 Jan'],
+  ['Quaid-e-Azam Day','25 Dec 2026','Public holiday'],
+  ['Spring break','27 Mar – 31 Mar 2027','Tentative'],
+  ['Eid holidays','As per government notice','Dates will be announced']
+ ];
+ var rows=items.map(function(v){
+  return '<div class="row-item" style="cursor:default"><span class="ric" style="background:#fdf3dd;color:#92600a">'+icon('vacations')+'</span><span class="rt"><b>'+v[0]+'</b><small>'+v[1]+'</small><small>'+v[2]+'</small></span></div>';
+ }).join('');
+ return head('Vacations','Holidays and closure notices')+rows;
+};
+VIEWS.discounts=function(){
+ return head('Discounts','Concessions applied to the fee')
+ +'<div class="card"><span class="eyebrow">Active concessions</span><div style="height:8px"></div>'
+ +'<div class="kv"><span>Sibling discount (2 children)</span><b style="color:var(--green)">10% on tuition</b></div>'
+ +'<div class="kv"><span>Applied from</span><b>September 2026</b></div>'
+ +'<div class="kv"><span>Saving per month</span><b>Rs 600</b></div></div>'
+ +'<div class="card"><span class="eyebrow">How discounts work</span>'
+ +'<p style="line-height:1.65;margin-top:10px;font-weight:600;color:#3c4160">Sibling discount applies automatically when two or more children study at ZR Group of Schools. Merit scholarships are announced after final term results.</p>'
+ +'<div style="height:14px"></div><button class="btn light" data-act="go" data-arg="fees">See fee breakup</button></div>';
+};
+VIEWS.movement=function(){
+ var items=[
+  ['Promoted to Class 3 · Rose','April 2026','Session 2026–27'],
+  ['Promoted to Class 2 · Rose','April 2025','Session 2025–26'],
+  ['Admitted to Class 1 · Rose','August 2024','Admission no. 1042']
+ ];
+ var rows=items.map(function(m){
+  return '<div class="row-item" style="cursor:default"><span class="ric" style="background:#e6e8fa;color:var(--navy)">'+icon('movement')+'</span><span class="rt"><b>'+m[0]+'</b><small>'+m[1]+' · '+m[2]+'</small></span></div>';
+ }).join('');
+ return head('Movement History','Admission, enrolment and promotions')+rows;
+};
+VIEWS.theme=function(){
+ var opts=[['Default','#232a9e'],['Green','#1e7a4c'],['Purple','#6d28d9']];
+ var html=opts.map(function(o){
+  return '<button class="'+(state.theme===o[0]?'on':'')+'" data-act="setTheme" data-arg="'+o[0]+'" data-arg2="'+o[1]+'"><span class="swatch" style="background:'+o[1]+'"></span>'+o[0]+'</button>';
+ }).join('');
+ return head('App theme','How the app looks')
+ +'<div class="card"><span class="eyebrow">Accent colour</span><div style="height:14px"></div>'
+ +'<div class="theme-opts">'+html+'</div>'
+ +'<p class="sub-note">Current theme: <b style="color:var(--ink)">'+state.theme+'</b>. Buttons, tabs and the bottom bar change colour right away.</p></div>';
+};
+function setTheme(name,color){
+ state.theme=name;
+ document.documentElement.style.setProperty('--navy',color);
+ go('theme');toast(name+' theme applied');
+}
+
+/* ================= notifications ================= */
+function openNotifs(){
+ var items=[
+  ['fees','#e2f4e9','#1e7a4c','December fee voucher issued','Rs 7,500 due by 10 Dec. Tap Fees to pay.','Today'],
+  ['results','#fdeef1','#c2415a','First Term date sheet published','Exams from 10 to 18 Dec, 7 papers.','Yesterday'],
+  ['homework','#fdf3dd','#92600a','New homework set','English, GK and Al-Quran for today.','Today'],
+  ['vacations','#fdf3dd','#92600a','Winter vacations announced','25 Dec to 04 Jan. School reopens 05 Jan.','2 days ago']
+ ];
+ openSheet('<h3>Notifications</h3><p class="sheet-sub">Updates from ZR Group of Schools for '+child().name+'.</p>'
+ +items.map(function(n){
+   return '<div class="notif"><span class="ric" style="background:'+n[1]+';color:'+n[2]+'">'+icon(n[0])+'</span><div style="flex:1"><b>'+n[3]+'</b><p>'+n[4]+'</p></div><small>'+n[5]+'</small></div>';
+  }).join('')
+ +'<div style="height:16px"></div><button class="btn" data-act="markNotifsRead">Mark all as read</button>');
+}
+function markNotifsRead(){
+ state.notifsRead=true;renderHeader();closeSheet();
+ toast('All notifications marked as read');
+}
+
+
+
+/* ================= click handling (one delegated listener for every button) ================= */
+var ACTIONS={
+ go:function(a){go(a)},
+ openDrawer:function(a){openDrawer(a==='true')},
+ closeSheet:function(){closeSheet()},
+ openNotifs:function(){openNotifs()},
+ markNotifsRead:function(){markNotifsRead()},
+ signOut:function(){signOut()},
+ signIn:function(){signIn()},
+ payFees:function(){payFees()},
+ confirmPay:function(){confirmPay()},
+ downloadVoucher:function(){downloadVoucher()},
+ downloadResult:function(){downloadResult()},
+ voucherDetail:function(a){voucherDetail(parseInt(a,10))},
+ subjectDetail:function(a){subjectDetail(parseInt(a,10))},
+ assignmentDetail:function(a){assignmentDetail(parseInt(a,10))},
+ switchChild:function(a){switchChild(parseInt(a,10))},
+ playVideo:function(a){playVideo(parseInt(a,10))},
+ setAttMonth:function(a){setAttMonth(a)},
+ setTtDay:function(a){setTtDay(a)},
+ setTerm:function(a){setTerm(a)},
+ setHwTab:function(a){setHwTab(a)},
+ setHwSubject:function(a){setHwSubject(a)},
+ setHwDue:function(a){setHwDue(a)},
+ hwForSubject:function(a){hwForSubject(a)},
+ joinClass:function(a){joinClass(a)},
+ requestGatePass:function(){requestGatePass()},
+ confirmGatePass:function(){confirmGatePass()},
+ applyLeave:function(){applyLeave()},
+ setTheme:function(a,b){setTheme(a,b)},
+ toast:function(a){toast(a)}
+};
+document.addEventListener('click',function(e){
+ var el=e.target.closest('[data-act]');
+ if(!el)return;
+ var act=el.getAttribute('data-act');
+ if(act==='overlay'){if(e.target===el)closeSheet();return}
+ var fn=ACTIONS[act];
+ if(fn)fn(el.getAttribute('data-arg'),el.getAttribute('data-arg2'));
+});
+
+/* ================= start ================= */
+renderNav();renderHeader();go('dashboard');
+</script>
+</body>
+</html>
